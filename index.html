@@ -524,35 +524,87 @@ section {
   margin-bottom: 32px;
 }
 
-.email-link {
-  display: inline-block;
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
-  font-weight: 700;
-  color: var(--accent-cyan);
-  transition: all var(--transition);
-  position: relative;
+.contact-form {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.email-link:hover {
-  text-shadow: 0 0 40px var(--glow-cyan);
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-cyan);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(148, 163, 184, 0.4);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.btn-submit {
+  padding: 12px 28px;
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  align-self: flex-start;
+}
+
+.btn-submit:hover {
+  box-shadow: 0 0 30px var(--glow-cyan);
   transform: translateY(-2px);
 }
 
-.email-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--accent-cyan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.email-link:hover::after {
-  transform: scaleX(1);
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  overflow: hidden;
 }
 
 /* ─── FOOTER ─── */
@@ -817,7 +869,23 @@ footer {
   <div class="section-inner reveal">
     <h2>Have a complex integration challenge?</h2>
     <p>Drop us a line. Let's discuss your architectural needs.</p>
-    <a href="mailto:hello@qwertech.net" class="email-link">hello@qwertech.net</a>
+    <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+      <div class="form-group">
+        <label for="formName">Name</label>
+        <input type="text" id="formName" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label for="formEmail">Email</label>
+        <input type="email" id="formEmail" name="email" placeholder="you@company.com" required>
+      </div>
+      <div class="form-group">
+        <label for="formMessage">Message</label>
+        <textarea id="formMessage" name="message" placeholder="Tell us about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
   </div>
 </section>
 
@@ -865,6 +933,14 @@ footer {
   } else {
     revealElements.forEach(function(el) {
       el.classList.add('visible');
+    });
+  }
+
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function() {
+      const btn = contactForm.querySelector('.btn-submit');
+      if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
     });
   }
 })();
