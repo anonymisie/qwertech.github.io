@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Enterprise API Architecture. Engineered for Any Infrastructure. We deploy, manage, and automate production-grade API Gateways and Kubernetes environments across On-Premise, Bare Metal, and Private Clouds.">
-<title>qwertech — Enterprise APIM & Cloud Platform</title>
+<meta name="description" content="qwertech is a one-person consultancy for API gateways and Kubernetes. Apigee, Gravitee, OpenShift, Rancher, GKE. On-prem, bare metal, and private cloud.">
+<title>qwertech — API gateways &amp; Kubernetes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -617,24 +617,8 @@ footer {
 .footer-inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   font-size: 0.8125rem;
   color: var(--text-muted);
-}
-
-.footer-links {
-  display: flex;
-  gap: 24px;
-}
-
-.footer-links a {
-  transition: color var(--transition);
-}
-
-.footer-links a:hover {
-  color: var(--text-primary);
 }
 
 /* ─── SCROLL REVEAL ─── */
@@ -732,12 +716,8 @@ footer {
   .stack-badge { padding: 8px 18px; font-size: 0.75rem; }
 
   .footer-inner {
-    flex-direction: column;
-    gap: 12px;
     text-align: center;
   }
-
-  .footer-links { gap: 16px; }
 }
 </style>
 </head>
@@ -747,10 +727,9 @@ footer {
   <a href="#hero" class="nav-logo">qwertech <span>//</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#services">Services</a></li>
-    <li><a href="#stack">Our Stack</a></li>
-    <li><a href="#impact">Impact</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">☰</button>
 </nav>
@@ -760,10 +739,10 @@ footer {
   <div class="hero-orb-2"></div>
   <div class="section-inner hero-grid">
     <div class="hero-content reveal">
-      <span class="hero-badge">Enterprise Infrastructure</span>
-      <h1>Enterprise API Architecture.<br><span>Engineered for Any Infrastructure.</span></h1>
-      <p>We deploy, manage, and automate production-grade API Gateways and Kubernetes environments across On-Premise, Bare Metal, and Private Clouds.</p>
-      <a href="#contact" class="btn-primary">Consult Our Engineers</a>
+      <span class="hero-badge">Independent consultancy</span>
+      <h1>API gateways &amp; Kubernetes.<br><span>On infrastructure you control.</span></h1>
+      <p>You talk to the person doing the work. I design, deploy, and run API gateways and Kubernetes clusters on-prem, on bare metal, and in private cloud.</p>
+      <a href="#contact" class="btn-primary">Get in touch</a>
     </div>
     <div class="hero-visual reveal">
       <svg class="hero-grid-svg" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -785,7 +764,7 @@ footer {
 
 <section id="stack">
   <div class="section-inner">
-    <p class="stack-label reveal">Trusted Platforms &amp; Infrastructure</p>
+    <p class="stack-label reveal">Platforms I work with</p>
     <div class="stack-grid reveal">
       <span class="stack-badge" style="--brand-color:#4285F4">Apigee (Edge / Hybrid / X)</span>
       <span class="stack-badge" style="--brand-color:#F05133">Gravitee.io</span>
@@ -802,30 +781,29 @@ footer {
 <section id="services">
   <div class="section-inner">
     <div class="section-header reveal">
-      <h2>Core Engineering Capabilities</h2>
-      <p>Deep technical expertise across the full APIM and cloud-native stack.</p>
+      <h2>What I do</h2>
     </div>
     <div class="services-grid">
       <div class="service-card reveal">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="7" y1="8" x2="11" y2="16"/><line x1="17" y1="8" x2="13" y2="16"/></svg>
         </div>
-        <h3>Complex APIM Deployments</h3>
-        <p>End-to-end implementation of Apigee (Edge, Hybrid, X), Gravitee APIM, and Amplify Fusion. Expert integration of cloud-native layers like webMethods.io directly to legacy on-premise infrastructure.</p>
+        <h3>API gateway deployments</h3>
+        <p>Apigee (Edge, Hybrid, X), Gravitee, and Axway Amplify, installed and integrated with what you already run, including legacy on-prem systems.</p>
       </div>
       <div class="service-card reveal">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 4"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><line x1="12" y1="6.5" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="17.5"/><line x1="6.5" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="17.5" y2="12"/></svg>
         </div>
-        <h3>Cloud-Native &amp; Kubernetes Infrastructure</h3>
-        <p>Custom cluster design and deployment on the infrastructure of your choice: Red Hat OpenShift, Rancher, GKE On-Prem, Private Clouds, or directly onto Bare Metal.</p>
+        <h3>Kubernetes infrastructure</h3>
+        <p>Cluster design and deployment on Red Hat OpenShift, Rancher, GKE, or plain Kubernetes on bare metal, sized to the hardware you actually have.</p>
       </div>
       <div class="service-card reveal">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </div>
-        <h3>DevOps, GitOps &amp; Automation</h3>
-        <p>We don't just configure; we automate. Full CI/CD pipelines and declarative GitOps workflows ensure your gateways and infrastructure remain highly available, version-controlled, and seamlessly scalable.</p>
+        <h3>CI/CD and GitOps</h3>
+        <p>Pipelines and declarative config so every gateway change is versioned and repeatable. Upgrades stop being a fire drill.</p>
       </div>
     </div>
   </div>
@@ -833,11 +811,11 @@ footer {
 
 <div class="infobox reveal">
   <div class="section-inner">
-    <p>"Platform agnostic. Problem driven. While we specialize in leading APIM and container ecosystems, we thrive on learning new stacks and conquering unique architectural challenges."</p>
+    <p>Most of my work happens on the platforms listed above, but the concepts transfer. If your stack isn't on the list, ask.</p>
   </div>
 </div>
 
-<section id="impact">
+<section id="workshops">
   <div class="section-inner split-layout">
     <div class="split-visual reveal">
       <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -845,11 +823,11 @@ footer {
         <circle cx="50" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
         <circle cx="68" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
         <circle cx="86" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
-        <text x="50" y="120" font-family="monospace" font-size="14" fill="#6366F1" opacity="0.9">{</text>
-        <text x="70" y="140" font-family="monospace" font-size="12" fill="#94A3B8">"learn": "build",</text>
-        <text x="70" y="160" font-family="monospace" font-size="12" fill="#94A3B8">"teach": "inspire",</text>
-        <text x="70" y="180" font-family="monospace" font-size="12" fill="#94A3B8">"engineer": "future"</text>
-        <text x="50" y="200" font-family="monospace" font-size="14" fill="#6366F1" opacity="0.9">}</text>
+        <text x="50" y="120" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; print("hello")</text>
+        <text x="70" y="140" font-family="monospace" font-size="12" fill="#F8FAFC">hello</text>
+        <text x="50" y="160" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; 2 + 2</text>
+        <text x="70" y="180" font-family="monospace" font-size="12" fill="#F8FAFC">4</text>
+        <text x="50" y="200" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; _</text>
         <rect x="30" y="50" width="320" height="200" rx="12" stroke="#6366F1" stroke-width="2" fill="none" opacity="0.15"/>
         <line x1="30" y1="50" x2="350" y2="50" stroke="#6366F1" stroke-width="2" opacity="0.15"/>
         <circle cx="342" cy="58" r="2" fill="#6366F1" opacity="0.4"/>
@@ -858,17 +836,17 @@ footer {
       </svg>
     </div>
     <div class="split-content reveal">
-      <h2>Beyond Enterprise Architecture</h2>
-      <p class="subhead">Cultivating the Next Generation of Engineers</p>
-      <p>When we aren't optimizing high-traffic corporate gateways, we run dedicated tech workshops for kids and teenagers. We teach them the fundamentals of IT, logic, and coding&mdash;because the future of systems engineering starts early.</p>
+      <h2>Outside client work</h2>
+      <p class="subhead">Tech workshops for kids and teenagers</p>
+      <p>I run workshops covering IT fundamentals, logic, and first steps in programming. It's the part of the month I look forward to most.</p>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="section-inner reveal">
-    <h2>Have a complex integration challenge?</h2>
-    <p>Drop us a line. Let's discuss your architectural needs.</p>
+    <h2>Get in touch</h2>
+    <p>The form goes straight to my inbox. Projects, questions, roles you think fit. I read it all myself.</p>
     <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="99d56d71-fe84-46ff-9867-a1a15452d48f">
       <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
@@ -882,20 +860,16 @@ footer {
       </div>
       <div class="form-group">
         <label for="formMessage">Message</label>
-        <textarea id="formMessage" name="message" placeholder="Tell us about your project..." required></textarea>
+        <textarea id="formMessage" name="message" placeholder="What can I help with?" required></textarea>
       </div>
-      <button type="submit" class="btn-submit">Send Message</button>
+      <button type="submit" class="btn-submit">Send message</button>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="footer-inner">
-    <span>&copy; 2026 qwertech. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
+    <span>&copy; 2026 qwertech</span>
   </div>
 </footer>
 
