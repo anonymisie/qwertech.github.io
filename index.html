@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="qwertech is a one-person consultancy for API gateways and Kubernetes. Apigee, Gravitee, OpenShift, Rancher, GKE. On-prem, bare metal, and private cloud.">
+<meta name="description" content="qwertech is a one-person consultancy for API gateway platforms and Kubernetes infrastructure. End-to-end delivery, operations, and handover.">
 <title>qwertech — API gateways &amp; Kubernetes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,13 +11,13 @@
 <style>
 :root {
   --bg-primary: #0B0F19;
-  --bg-card: #1E293B;
-  --bg-card-hover: #24344D;
+  --bg-card: #111827;
+  --bg-card-hover: #1A2332;
   --accent-cyan: #06B6D4;
   --accent-indigo: #6366F1;
   --text-primary: #F8FAFC;
   --text-muted: #94A3B8;
-  --border-subtle: rgba(148, 163, 184, 0.1);
+  --border-subtle: rgba(148, 163, 184, 0.12);
   --glow-cyan: rgba(6, 182, 212, 0.15);
   --glow-indigo: rgba(99, 102, 241, 0.15);
   --radius: 16px;
@@ -25,6 +25,7 @@
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --max-width: 1200px;
   --nav-height: 72px;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
 }
 
 *, *::before, *::after {
@@ -168,6 +169,21 @@ section {
   padding-bottom: 80px;
 }
 
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(11,15,25,0.97), rgba(11,15,25,0.97)),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 100% 100%, 60px 60px, 60px 60px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .hero-orb {
   position: absolute;
   top: 50%;
@@ -213,17 +229,35 @@ section {
   max-width: 640px;
 }
 
-.hero-badge {
-  display: inline-block;
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 14px;
   border: 1px solid var(--border-subtle);
   border-radius: 100px;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent-cyan);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 24px;
+  font-family: var(--font-mono);
+}
+
+.hero-availability::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .hero h1 {
@@ -270,40 +304,37 @@ section {
   align-items: center;
 }
 
-.hero-grid-svg {
-  width: 100%;
-  max-width: 440px;
-  opacity: 0.7;
-}
+/* ─── PLATFORMS STRIP ─── */
 
-/* ─── TECH STACK ─── */
-
-#stack {
+#platforms {
   padding-top: 60px;
-  padding-bottom: 80px;
+  padding-bottom: 60px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.stack-label {
+.platforms-label {
   text-align: center;
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 600;
   color: var(--text-muted);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
-.stack-grid {
+.platforms-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  max-width: 900px;
+  gap: 12px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
-.stack-badge {
-  padding: 10px 24px;
+.platform-badge {
+  padding: 8px 18px;
   border: 1px solid var(--border-subtle);
   border-radius: 100px;
   font-size: 0.8125rem;
@@ -315,11 +346,7 @@ section {
   user-select: none;
 }
 
-.stack-badge[data-brand] {
-  --brand-color: var(--text-muted);
-}
-
-.stack-badge:hover {
+.platform-badge:hover {
   color: var(--brand-color, var(--accent-cyan));
   border-color: var(--brand-color, var(--accent-cyan));
   box-shadow: 0 0 20px color-mix(in srgb, var(--brand-color, var(--accent-cyan)) 20%, transparent);
@@ -329,7 +356,7 @@ section {
 /* ─── SERVICES ─── */
 
 #services {
-  background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(30, 41, 59, 0.3) 100%);
+  background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(17, 24, 39, 0.4) 100%);
 }
 
 .section-header {
@@ -381,6 +408,8 @@ section {
 
 .service-card:nth-child(2)::before { background: var(--accent-indigo); }
 .service-card:nth-child(3)::before { background: var(--accent-cyan); }
+.service-card:nth-child(4)::before { background: var(--accent-indigo); }
+.service-card:nth-child(5)::before { background: var(--accent-cyan); }
 
 .service-card:hover {
   background: var(--bg-card-hover);
@@ -404,13 +433,10 @@ section {
   margin-bottom: 20px;
 }
 
-.service-card:nth-child(2) .service-icon {
-  background: rgba(99, 102, 241, 0.1);
-}
-
-.service-card:nth-child(3) .service-icon {
-  background: rgba(6, 182, 212, 0.1);
-}
+.service-card:nth-child(2) .service-icon { background: rgba(99, 102, 241, 0.1); }
+.service-card:nth-child(3) .service-icon { background: rgba(6, 182, 212, 0.1); }
+.service-card:nth-child(4) .service-icon { background: rgba(99, 102, 241, 0.1); }
+.service-card:nth-child(5) .service-icon { background: rgba(6, 182, 212, 0.1); }
 
 .service-icon svg {
   width: 24px;
@@ -424,6 +450,8 @@ section {
 
 .service-card:nth-child(2) .service-icon svg { stroke: var(--accent-indigo); }
 .service-card:nth-child(3) .service-icon svg { stroke: var(--accent-cyan); }
+.service-card:nth-child(4) .service-icon svg { stroke: var(--accent-indigo); }
+.service-card:nth-child(5) .service-icon svg { stroke: var(--accent-cyan); }
 
 .service-card h3 {
   font-size: 1.125rem;
@@ -438,68 +466,141 @@ section {
   line-height: 1.7;
 }
 
-/* ─── INFOBOX ─── */
+/* ─── HOW I WORK ─── */
 
-.infobox {
-  text-align: center;
-  padding: 60px 24px 40px;
+#process {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.4) 0%, var(--bg-primary) 100%);
 }
 
-.infobox p {
-  max-width: 720px;
-  margin: 0 auto;
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.process-step {
+  position: relative;
+  padding: 32px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.process-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: var(--border-subtle);
+  transition: background var(--transition);
+}
+
+.process-step:hover::before {
+  background: var(--accent-cyan);
+}
+
+.process-step:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(6, 182, 212, 0.2);
+  transform: translateY(-4px);
+}
+
+.process-step-number {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.process-step h3 {
   font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.process-step p {
+  font-size: 0.8125rem;
   color: var(--text-muted);
-  font-style: italic;
-  line-height: 1.8;
-  border-left: 3px solid var(--accent-cyan);
-  padding-left: 24px;
-  text-align: left;
+  line-height: 1.6;
 }
 
-/* ─── EDUCATION ─── */
+/* ─── HANDOVER ─── */
 
-#impact {
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.2) 0%, var(--bg-primary) 100%);
+#handover {
+  border-top: 1px solid var(--border-subtle);
 }
 
-.split-layout {
+.handover-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
   align-items: center;
 }
 
-.split-visual {
+.handover-visual {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.split-visual svg {
+.handover-visual svg {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
 }
 
-.split-content h2 {
+.handover-content h2 {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
 
-.split-content .subhead {
+.handover-content .subhead {
   color: var(--accent-indigo);
   font-weight: 600;
   font-size: 1rem;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-.split-content p {
+.handover-content p {
   color: var(--text-muted);
   font-size: 0.9375rem;
   line-height: 1.8;
-  max-width: 480px;
+  margin-bottom: 16px;
+}
+
+.handover-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.handover-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.handover-list li svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--accent-cyan);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 /* ─── CONTACT ─── */
@@ -661,20 +762,19 @@ footer {
     display: none;
   }
 
-  .split-layout {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .handover-grid {
     grid-template-columns: 1fr;
     gap: 40px;
     text-align: center;
   }
 
-  .split-content p {
-    margin: 0 auto;
-  }
-
-  .infobox p {
-    text-align: center;
-    border-left: none;
-    padding-left: 0;
+  .handover-list li {
+    justify-content: center;
   }
 
   .nav-links {
@@ -713,7 +813,16 @@ footer {
 
   .service-card { padding: 28px 24px; }
 
-  .stack-badge { padding: 8px 18px; font-size: 0.75rem; }
+  .platform-badge { padding: 6px 14px; font-size: 0.75rem; }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .process-step {
+    padding: 24px 20px;
+  }
 
   .footer-inner {
     text-align: center;
@@ -724,56 +833,69 @@ footer {
 <body>
 
 <nav>
-  <a href="#hero" class="nav-logo">qwertech <span>//</span></a>
+  <a href="#hero" class="nav-logo">qwertech <span>_</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#services">Services</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#platforms">Platforms</a></li>
     <li><a href="#contact" class="nav-cta">Get in touch</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">☰</button>
 </nav>
 
 <section id="hero">
+  <div class="hero-bg"></div>
   <div class="hero-orb"></div>
   <div class="hero-orb-2"></div>
   <div class="section-inner hero-grid">
     <div class="hero-content reveal">
-      <span class="hero-badge">Independent consultancy</span>
-      <h1>API gateways &amp; Kubernetes.<br><span>On infrastructure you control.</span></h1>
-      <p>You talk to the person doing the work. I design, deploy, and run API gateways and Kubernetes clusters on-prem, on bare metal, and in private cloud.</p>
+      <span class="hero-availability">Available for consulting and contract work</span>
+      <h1>API gateway platforms, <span>built and run end to end.</span></h1>
+      <p>You talk to the person doing the work. I analyze IT landscapes, design infrastructure, deploy API gateways on Kubernetes, secure them, operate them day to day, and hand them over when your team is ready.</p>
       <a href="#contact" class="btn-primary">Get in touch</a>
     </div>
     <div class="hero-visual reveal">
-      <svg class="hero-grid-svg" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="40" y="100" width="120" height="80" rx="8" stroke="#06B6D4" stroke-width="1.5" fill="rgba(6,182,212,0.04)"/>
-        <rect x="240" y="100" width="120" height="80" rx="8" stroke="#06B6D4" stroke-width="1.5" fill="rgba(6,182,212,0.04)"/>
-        <rect x="140" y="180" width="120" height="80" rx="8" stroke="#6366F1" stroke-width="1.5" fill="rgba(99,102,241,0.04)"/>
-        <circle cx="100" cy="140" r="4" fill="#06B6D4" opacity="0.6"/>
-        <circle cx="300" cy="140" r="4" fill="#06B6D4" opacity="0.6"/>
-        <circle cx="200" cy="220" r="4" fill="#6366F1" opacity="0.6"/>
-        <line x1="104" y1="140" x2="236" y2="140" stroke="#06B6D4" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
-        <line x1="300" y1="144" x2="204" y2="216" stroke="#06B6D4" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
-        <line x1="100" y1="144" x2="196" y2="216" stroke="#6366F1" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
-        <path d="M160 40 L200 60 L160 80" stroke="#06B6D4" stroke-width="1.5" fill="none" opacity="0.3"/>
-        <path d="M240 40 L200 60 L240 80" stroke="#06B6D4" stroke-width="1.5" fill="none" opacity="0.3"/>
+      <svg viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;opacity:0.7;">
+        <rect x="20" y="20" width="400" height="260" rx="12" stroke="#1E293B" stroke-width="2" fill="#0B0F19"/>
+        <line x1="20" y1="52" x2="420" y2="52" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="44" cy="36" r="5" fill="#EF4444" opacity="0.8"/>
+        <circle cx="64" cy="36" r="5" fill="#F59E0B" opacity="0.8"/>
+        <circle cx="84" cy="36" r="5" fill="#22C55E" opacity="0.8"/>
+        <text x="40" y="84" font-family="monospace" font-size="12" fill="#94A3B8">$ kubectl get pods -n apigee</text>
+        <text x="40" y="108" font-family="monospace" font-size="12" fill="#F8FAFC">NAME                              READY</text>
+        <text x="40" y="128" font-family="monospace" font-size="12" fill="#06B6D4">apigee-runtime-7d9f4b8c5-x2vjq   2/2</text>
+        <text x="40" y="148" font-family="monospace" font-size="12" fill="#F8FAFC">apigee-runtime-7d9f4b8c5-a3p9k   2/2</text>
+        <text x="40" y="176" font-family="monospace" font-size="12" fill="#94A3B8">$ curl -s https://api.internal/health</text>
+        <text x="40" y="200" font-family="monospace" font-size="12" fill="#22C55E">{"status": "ok", "gateway": "gravitee"}</text>
+        <text x="40" y="232" font-family="monospace" font-size="12" fill="#94A3B8">$ _</text>
+        <rect x="53" y="222" width="8" height="12" fill="#06B6D4" opacity="0.9"/>
       </svg>
     </div>
   </div>
 </section>
 
-<section id="stack">
+<section id="platforms">
   <div class="section-inner">
-    <p class="stack-label reveal">Platforms I work with</p>
-    <div class="stack-grid reveal">
-      <span class="stack-badge" style="--brand-color:#4285F4">Apigee (Edge / Hybrid / X)</span>
-      <span class="stack-badge" style="--brand-color:#F05133">Gravitee.io</span>
-      <span class="stack-badge" style="--brand-color:#00A3E0">webMethods</span>
-      <span class="stack-badge" style="--brand-color:#ED6A2A">Axway Amplify</span>
-      <span class="stack-badge" style="--brand-color:#326CE5">Kubernetes</span>
-      <span class="stack-badge" style="--brand-color:#EE0000">Red Hat OpenShift</span>
-      <span class="stack-badge" style="--brand-color:#0075A8">Rancher</span>
-      <span class="stack-badge" style="--brand-color:#4285F4">Google Cloud (GKE)</span>
+    <p class="platforms-label reveal">Platforms and practices</p>
+    <div class="platforms-grid reveal">
+      <span class="platform-badge" style="--brand-color:#4285F4">Apigee (Edge / Hybrid / X)</span>
+      <span class="platform-badge" style="--brand-color:#F05133">Gravitee</span>
+      <span class="platform-badge" style="--brand-color:#00A3E0">webMethods</span>
+      <span class="platform-badge" style="--brand-color:#ED6A2A">Axway Amplify</span>
+      <span class="platform-badge" style="--brand-color:#326CE5">Kubernetes</span>
+      <span class="platform-badge" style="--brand-color:#EE0000">Red Hat OpenShift</span>
+      <span class="platform-badge" style="--brand-color:#0075A8">Rancher</span>
+      <span class="platform-badge" style="--brand-color:#4285F4">GKE</span>
+      <span class="platform-badge" style="--brand-color:#FCC624">Linux</span>
+      <span class="platform-badge" style="--brand-color:#2496ED">Docker / Podman</span>
+      <span class="platform-badge" style="--brand-color:#EE0000">Ansible</span>
+      <span class="platform-badge" style="--brand-color:#0F1689">Helm</span>
+      <span class="platform-badge" style="--brand-color:#EF7B4D">ArgoCD</span>
+      <span class="platform-badge" style="--brand-color:#FC6D26">GitOps</span>
+      <span class="platform-badge" style="--brand-color:#005571">ELK</span>
+      <span class="platform-badge" style="--brand-color:#000000">Splunk</span>
+      <span class="platform-badge" style="--brand-color:#1CE783">New Relic</span>
+      <span class="platform-badge" style="--brand-color:#06B6D4">TLS / TCP / HTTP / DNS</span>
     </div>
   </div>
 </section>
@@ -782,63 +904,128 @@ footer {
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>What I do</h2>
+      <p>End-to-end ownership of API gateway platforms. From the first landscape analysis through daily operations to the day I hand the keys back.</p>
     </div>
     <div class="services-grid">
       <div class="service-card reveal">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="7" y1="8" x2="11" y2="16"/><line x1="17" y1="8" x2="13" y2="16"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="13" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6" y2="6"/><line x1="6" y1="16" x2="6" y2="16"/><line x1="10" y1="6" x2="18" y2="6"/><line x1="10" y1="16" x2="18" y2="16"/></svg>
         </div>
-        <h3>API gateway deployments</h3>
-        <p>Apigee (Edge, Hybrid, X), Gravitee, and Axway Amplify, installed and integrated with what you already run, including legacy on-prem systems.</p>
+        <h3>Platform delivery end to end</h3>
+        <p>From landscape analysis through infrastructure design, deployment, automation, and documentation. I build the platform so you can start onboarding APIs.</p>
       </div>
       <div class="service-card reveal">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 4"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><line x1="12" y1="6.5" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="17.5"/><line x1="6.5" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="17.5" y2="12"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M17 11l4-4-4-4M7 19l-4-4 4-4"/><path d="M21 7H11a4 4 0 00-4 4v0M3 17h10a4 4 0 004-4v0"/></svg>
         </div>
-        <h3>Kubernetes infrastructure</h3>
-        <p>Cluster design and deployment on Red Hat OpenShift, Rancher, GKE, or plain Kubernetes on bare metal, sized to the hardware you actually have.</p>
+        <h3>Gateway migrations</h3>
+        <p>Moving APIs from one gateway to another is rarely a straight port. I re-onboard APIs onto new platforms, adapting configurations to the target system's model.</p>
       </div>
       <div class="service-card reveal">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h3>CI/CD and GitOps</h3>
-        <p>Pipelines and declarative config so every gateway change is versioned and repeatable. Upgrades stop being a fire drill.</p>
+        <h3>Platform security</h3>
+        <p>TLS termination, network policies, platform security concepts, and logging strategies that actually help during an incident.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Operations and observability</h3>
+        <p>Day-to-day operations, incident response, and monitoring with ELK, Splunk, and New Relic. I have done the on-call shifts.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <h3>Knowledge transfer and operational handover</h3>
+        <p>Trainings, runbooks, SOPs, and structured handovers. I leave your ops team able to run the platform without me.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="infobox reveal">
+<section id="process">
   <div class="section-inner">
-    <p>Most of my work happens on the platforms listed above, but the concepts transfer. If your stack isn't on the list, ask.</p>
+    <div class="section-header reveal">
+      <h2>How I work</h2>
+      <p>Six phases. I own every one of them.</p>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="process-step-number">01 Assess</div>
+        <h3>Map the landscape</h3>
+        <p>Understand existing APIs, infrastructure constraints, and what the operations team actually needs.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">02 Design</div>
+        <h3>Size and plan</h3>
+        <p>Size the cluster, plan the network, define the security model. No guesswork.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">03 Build</div>
+        <h3>Deploy and automate</h3>
+        <p>Deploy with Ansible, Helm, and GitOps. Every change is versioned and repeatable.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">04 Secure</div>
+        <h3>Harden the platform</h3>
+        <p>TLS, network policies, logging, and monitoring. Security is part of the build, not a late add-on.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">05 Operate</div>
+        <h3>Run and respond</h3>
+        <p>Run the platform, respond to incidents, tune observability. I do the day-to-day work.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">06 Hand over</div>
+        <h3>Document and train</h3>
+        <p>Document everything. Train the ops team. Leave them confident and independent.</p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<section id="workshops">
-  <div class="section-inner split-layout">
-    <div class="split-visual reveal">
-      <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="30" y="50" width="320" height="200" rx="12" stroke="#6366F1" stroke-width="2" fill="rgba(99,102,241,0.04)"/>
-        <circle cx="50" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
-        <circle cx="68" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
-        <circle cx="86" cy="72" r="4" fill="#6366F1" opacity="0.6"/>
-        <text x="50" y="120" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; print("hello")</text>
-        <text x="70" y="140" font-family="monospace" font-size="12" fill="#F8FAFC">hello</text>
-        <text x="50" y="160" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; 2 + 2</text>
-        <text x="70" y="180" font-family="monospace" font-size="12" fill="#F8FAFC">4</text>
-        <text x="50" y="200" font-family="monospace" font-size="12" fill="#94A3B8">&gt;&gt;&gt; _</text>
-        <rect x="30" y="50" width="320" height="200" rx="12" stroke="#6366F1" stroke-width="2" fill="none" opacity="0.15"/>
-        <line x1="30" y1="50" x2="350" y2="50" stroke="#6366F1" stroke-width="2" opacity="0.15"/>
-        <circle cx="342" cy="58" r="2" fill="#6366F1" opacity="0.4"/>
-        <circle cx="350" cy="58" r="2" fill="#6366F1" opacity="0.4"/>
-        <circle cx="358" cy="58" r="2" fill="#6366F1" opacity="0.4"/>
+<section id="handover">
+  <div class="section-inner handover-grid">
+    <div class="handover-visual reveal">
+      <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="360" height="260" rx="12" stroke="#1E293B" stroke-width="2" fill="#0B0F19"/>
+        <line x1="20" y1="52" x2="380" y2="52" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="44" cy="36" r="5" fill="#EF4444" opacity="0.8"/>
+        <circle cx="64" cy="36" r="5" fill="#F59E0B" opacity="0.8"/>
+        <circle cx="84" cy="36" r="5" fill="#22C55E" opacity="0.8"/>
+        <text x="40" y="80" font-family="monospace" font-size="12" fill="#6366F1">RUNBOOK: Gateway failover</text>
+        <text x="40" y="100" font-family="monospace" font-size="12" fill="#1E293B">──────────────────────────</text>
+        <text x="40" y="124" font-family="monospace" font-size="12" fill="#94A3B8">1. Check pod status</text>
+        <text x="56" y="144" font-family="monospace" font-size="12" fill="#F8FAFC">$ kubectl get pods -n gw</text>
+        <text x="40" y="168" font-family="monospace" font-size="12" fill="#94A3B8">2. Verify load balancer</text>
+        <text x="56" y="188" font-family="monospace" font-size="12" fill="#F8FAFC">$ curl -f https://lb/health</text>
+        <text x="40" y="212" font-family="monospace" font-size="12" fill="#94A3B8">3. Review traffic logs</text>
+        <text x="56" y="232" font-family="monospace" font-size="12" fill="#F8FAFC">$ splunk search index=gateway</text>
+        <text x="40" y="264" font-family="monospace" font-size="12" fill="#06B6D4">&gt; Escalate if error rate &gt; 5%</text>
       </svg>
     </div>
-    <div class="split-content reveal">
-      <h2>Outside client work</h2>
-      <p class="subhead">Tech workshops for kids and teenagers</p>
-      <p>I run workshops covering IT fundamentals, logic, and first steps in programming. It's the part of the month I look forward to most.</p>
+    <div class="handover-content reveal">
+      <h2>Handover is part of the delivery</h2>
+      <p class="subhead">I do not disappear after go-live</p>
+      <p>The handover is planned from day one. Trainings for ops teams. Runbooks for the 3 a.m. incident. SOPs for routine changes.</p>
+      <p>I write documentation that assumes the reader is tired and under pressure. The goal is simple: your team can run the platform without me.</p>
+      <ul class="handover-list">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Onboarding sessions for ops teams</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Runbooks and SOPs for routine and emergency work</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Architecture and operational documentation</span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -846,7 +1033,7 @@ footer {
 <section id="contact">
   <div class="section-inner reveal">
     <h2>Get in touch</h2>
-    <p>The form goes straight to my inbox. Projects, questions, roles you think fit. I read it all myself.</p>
+    <p>If you need someone to own an API gateway project from start to finish, tell me what you are working with.</p>
     <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="99d56d71-fe84-46ff-9867-a1a15452d48f">
       <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
@@ -919,5 +1106,6 @@ footer {
   }
 })();
 </script>
+
 </body>
 </html>
