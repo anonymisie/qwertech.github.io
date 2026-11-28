@@ -22,11 +22,11 @@ Conventions inside the file:
 - Design tokens are CSS custom properties in `:root` (`--paper`, `--ink`, `--ink-muted`, `--rule`, `--accent`, `--nav-height`, `--radius`, ...). Reuse them instead of hard-coding hex values. A `@media (prefers-color-scheme: dark)` block overrides the same tokens; add new colours to both.
 - Sticky navbar: anchor (`#section`) navigation relies on `scroll-padding-top: calc(var(--nav-height) + 16px)` — new sections with anchor links need matching `id`s and this offset stays required.
 - Scroll-reveal: sections use class `reveal` (toggled to `visible` by IntersectionObserver). The hidden state is scoped to `.js .reveal`, so content stays visible without JavaScript; a `prefers-reduced-motion` block shows everything immediately. New sections should follow the pattern. Responsive breakpoints are 900px and 600px — test both.
-- Contact form posts to `api.web3forms.com/submit` and requires the hidden `access_key` input (public by design — it identifies the form). Don't strip it or the form breaks.
+- Contact form posts to `api.web3forms.com/submit` and requires the hidden `access_key` input (public by design — it identifies the form). Don't strip it or the form breaks. The form is the only contact channel, by the owner's choice — don't add an email address or phone number to the page.
 
 ## Experience content
 
-The experience list is written from the owner's real work history, anonymised: client names are withheld (NDA) and described by industry, with only the scale figures he is comfortable publishing. Keep it that way unless he says a name can go in — naming an employer is his call, not an editing decision. Never invent dates, scale numbers or outcomes to fill a gap.
+The experience list names employers. It carries no dates and no per-role stack, and it drops the owner's one-year primary-school teaching role: this is a business card, not a CV. Each entry is a company, a role title, and one or two lines on what he owned; the enablement work from each engagement is pulled out into the Training section instead. Never invent scale numbers or outcomes to fill a gap.
 
 ## Verification
 

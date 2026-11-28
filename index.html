@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="qwertech — API gateway and Kubernetes engineering. A decade of Gravitee, Apigee, webMethods and Axway platforms, designed, built, operated and handed over in insurance, banking, logistics and IT services.">
+<meta name="description" content="qwertech — API gateway platforms and Kubernetes infrastructure: designed, built, operated, and handed over to the teams who run them. Training and enablement for the DEV and DevOps teams on the other side.">
 <title>qwertech — API gateways &amp; Kubernetes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +18,9 @@
   --ink-muted: #666C78;
   --rule: #E2DFD8;
   --accent: #1B3A5B;
-  --radius: 3px;
-  --max-width: 780px;
+  --radius: 6px;
+  --radius-sm: 3px;
+  --max-width: 720px;
   --nav-height: 56px;
   --transition: 0.18s ease;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -32,7 +33,7 @@
     --surface: #171A1D;
     --ink: #EAEBED;
     --ink-soft: #B4B9C1;
-    --ink-muted: #7F8794;
+    --ink-muted: #8B929E;
     --rule: #262A2F;
     --accent: #93B8DF;
   }
@@ -100,7 +101,7 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   list-style: none;
 }
 
@@ -117,23 +118,27 @@ nav {
   background: none;
   border: 0;
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   color: var(--ink);
   cursor: pointer;
   padding: 6px 2px;
 }
 
-/* ─── MASTHEAD ─── */
+/* ─── THE CARD ─── */
 
-.masthead {
-  padding: 88px 0 64px;
-  border-bottom: 1px solid var(--rule);
+.card-outer { padding: 56px 0 44px; }
+
+.card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 40px 44px;
 }
 
 .availability {
   font-size: 0.8125rem;
   color: var(--ink-muted);
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .availability strong {
@@ -141,29 +146,29 @@ nav {
   color: var(--ink-soft);
 }
 
-.masthead h1 {
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
+.card h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .tagline {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.5;
   color: var(--ink-soft);
-  max-width: 34em;
-  margin-bottom: 40px;
+  max-width: 30em;
+  margin-bottom: 34px;
   text-wrap: balance;
 }
 
 .card-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 32px;
+  gap: 18px 32px;
   border-top: 1px solid var(--rule);
-  padding-top: 24px;
+  padding-top: 22px;
 }
 
 .card-facts dt {
@@ -172,7 +177,7 @@ nav {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .card-facts dd {
@@ -188,7 +193,7 @@ nav {
 /* ─── SECTIONS ─── */
 
 section {
-  padding: 56px 0;
+  padding: 44px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -202,129 +207,74 @@ section h2 {
 }
 
 .section-note {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   color: var(--ink-muted);
-  max-width: 40em;
-  margin-bottom: 32px;
+  max-width: 42em;
+  margin-bottom: 28px;
 }
-
-.prose p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  max-width: 40em;
-}
-
-.prose p + p { margin-top: 16px; }
 
 /* ─── EXPERIENCE ─── */
 
 .roles { list-style: none; }
 
 .role {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 32px;
-  padding: 26px 0;
+  padding: 20px 0;
   border-top: 1px solid var(--rule);
 }
 
-.role:first-child { border-top: 0; padding-top: 4px; }
-
-.role-when {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  padding-top: 3px;
-}
+.role:first-child { border-top: 0; padding-top: 2px; }
 
 .role h3 {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  margin-bottom: 3px;
+  margin-bottom: 5px;
 }
 
-.role-org-inline {
+.role-title {
   font-weight: 400;
-  font-size: 0.8125rem;
   color: var(--ink-muted);
 }
 
-.role-org {
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-  margin-bottom: 12px;
-}
-
-.role ul {
-  list-style: none;
-  max-width: 42em;
-}
-
-.role li {
-  position: relative;
-  padding-left: 16px;
+.role p {
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--ink-soft);
+  max-width: 46em;
 }
 
-.role li + li { margin-top: 8px; }
+/* ─── ROWS (training, stack) ─── */
 
-.role li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 1px;
-  background: var(--ink-muted);
-}
+.rows { list-style: none; }
 
-.role .stack {
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.7;
-  color: var(--ink-muted);
-}
-
-/* ─── STACK ─── */
-
-.stack-list { list-style: none; }
-
-.stack-list li {
+.rows li {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 28px;
   padding: 14px 0;
   border-top: 1px solid var(--rule);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
 
-.stack-list li:first-child { border-top: 0; }
+.rows li:first-child { border-top: 0; }
 
-.stack-list .key {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
-  padding-top: 2px;
+.rows .key {
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.stack-list .val { color: var(--ink-soft); }
+.rows .val { color: var(--ink-soft); }
 
 /* ─── CONTACT ─── */
 
 .contact-form {
-  max-width: 460px;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin-top: 28px;
+  margin-top: 26px;
 }
 
 .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -340,7 +290,7 @@ section h2 {
   padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.9375rem;
@@ -362,7 +312,7 @@ section h2 {
   font-size: 0.875rem;
   font-weight: 500;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: opacity var(--transition);
 }
@@ -382,7 +332,7 @@ section h2 {
 /* ─── FOOTER ─── */
 
 footer {
-  padding: 28px 0 48px;
+  padding: 26px 0 48px;
   font-size: 0.8125rem;
   color: var(--ink-muted);
 }
@@ -411,31 +361,29 @@ footer {
 /* ─── RESPONSIVE ─── */
 
 @media (max-width: 900px) {
-  .masthead { padding: 64px 0 52px; }
-  section { padding: 48px 0; }
-
-  .role,
-  .stack-list li {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .role { padding: 24px 0; }
-  .role-when,
-  .stack-list .key { padding-top: 0; }
+  .card-outer { padding: 44px 0 36px; }
+  section { padding: 38px 0; }
 }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
 
-  .masthead { padding: 44px 0 40px; }
-  section { padding: 38px 0; }
+  .card-outer { padding: 32px 0 28px; }
+
+  .card { padding: 28px 24px; }
+
+  section { padding: 34px 0; }
 
   .tagline { font-size: 1.0625rem; }
 
   .card-facts {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .rows li {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .nav-links {
@@ -467,8 +415,9 @@ footer {
 @media print {
   nav, .nav-toggle { display: none; }
   body { background: #fff; color: #000; }
+  .card { background: #fff; }
   .js .reveal { opacity: 1; }
-  .role, .stack-list li { break-inside: avoid; }
+  .role, .rows li { break-inside: avoid; }
   a { border-bottom: 0 !important; }
 }
 </style>
@@ -480,19 +429,19 @@ footer {
     <a href="#top" class="brand">qwertech</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#training">Training</a></li>
       <li><a href="#stack">Stack</a></li>
-      <li><a href="#approach">Approach</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
   </div>
 </nav>
 
-<header class="masthead" id="top">
-  <div class="wrap">
+<div class="wrap card-outer" id="top">
+  <div class="card">
     <p class="availability"><strong>Available</strong> for contract work</p>
     <h1>qwertech</h1>
-    <p class="tagline">API gateway platforms and Kubernetes infrastructure — designed, built, operated, and handed over.</p>
+    <p class="tagline">API gateway platforms and Kubernetes infrastructure — designed, built, operated, and handed over to the teams who run them.</p>
     <dl class="card-facts">
       <div>
         <dt>Based</dt>
@@ -508,127 +457,68 @@ footer {
       </div>
       <div>
         <dt>Contact</dt>
-        <dd><a href="#contact">Send a message</a></dd>
+        <dd><a href="#contact">Use the form below</a></dd>
       </div>
     </dl>
   </div>
-</header>
+</div>
 
 <section id="experience">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="section-note">Client names are withheld; most engagements are under NDA. Industry and scale are as accurate as I can publish.</p>
+    <p class="section-note">Platforms I have built, run, and handed over.</p>
 
-    <ol class="roles reveal">
+    <ul class="roles reveal">
       <li class="role">
-        <p class="role-when">2026 — present</p>
-        <div class="role-body">
-          <h3>API Gateway Technical Consultant</h3>
-          <p class="role-org">Leading insurance group · Poland</p>
-          <ul>
-            <li>Implementing Gravitee as the group's target API management platform: landscape analysis, infrastructure preparation, configuration, deployment, security and automation, with the solution documented and advocated to the DEV and DevOps teams.</li>
-            <li>Migrating the existing API estate onto the new gateway — re-onboarding each API rather than porting configuration across.</li>
-            <li>The platform is the central integration layer for individual, corporate and partner customers, carrying tens of thousands of events a day and supporting several hundred operations staff.</li>
-          </ul>
-          <p class="stack">Linux/bash · Docker · Gravitee · Ansible · Splunk · TLS/TCP/HTTP/DNS</p>
-        </div>
+        <h3>Uniqa <span class="role-title">— API Gateway Technical Consultant</span></h3>
+        <p>Building the group's Gravitee API management platform and migrating the existing API estate onto it. It carries tens of thousands of events a day for individual, corporate and partner customers, and supports several hundred operations staff. I run the enablement sessions for the DEV and DevOps teams who inherit it.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2025 — 2026</p>
-        <div class="role-body">
-          <h3>IT Teacher</h3>
-          <p class="role-org">Primary school, public sector · Jaworzno, Poland</p>
-          <ul>
-            <li>Taught IT to grades 1–8, from how a computer is put together through Paint and GIMP up to Python programming.</li>
-            <li>Maintained the classroom infrastructure and coordinated security and digital-hygiene awareness events.</li>
-          </ul>
-          <p class="stack">Docker · Python</p>
-        </div>
+        <h3>Robert Bosch <span class="role-title">— API Platform Operations Lead</span></h3>
+        <p>Implemented an Axway Amplify Integration API gateway and ran the gateway estate day to day, coaching the operations specialists through the platform and building the ELK, Splunk and New Relic visibility they work from.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2024 — 2025</p>
-        <div class="role-body">
-          <h3>API Platform Operations Lead</h3>
-          <p class="role-org">Global manufacturing group · Poland</p>
-          <ul>
-            <li>Technically implemented an Axway Amplify Integration API gateway and ran day-to-day operations across the gateway estate.</li>
-            <li>Provided technical guidance to the operations specialists and acted as 3rd line of customer support.</li>
-            <li>Built out observability with ELK, Splunk and New Relic.</li>
-          </ul>
-          <p class="stack">Kubernetes (OpenShift, RKE) · Axway Amplify Integration · Linux/bash · Helm · Ansible · ArgoCD · Podman/Docker</p>
-        </div>
+        <h3>Fujitsu Technology Solutions <span class="role-title">— APIM Technical Consultant</span></h3>
+        <p>Owned platform and application security and availability on on-prem GKE running Apigee hybrid, designed new API gateway infrastructure, and led the migration from Apigee hybrid to webMethods on-prem — then onboarded the team to administer and run it.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2023 — 2024</p>
-        <div class="role-body">
-          <h3>APIM Technical Consultant <span class="role-org-inline">(freelance)</span></h3>
-          <p class="role-org">Global IT services provider · Poland</p>
-          <ul>
-            <li>Owned platform and application security and availability on on-prem GKE running Apigee hybrid.</li>
-            <li>Designed and implemented new API gateway infrastructure, then migrated gateways from Apigee hybrid to webMethods on-prem.</li>
-            <li>Onboarded the team to administer and manage the new solution.</li>
-          </ul>
-          <p class="stack">Kubernetes (GKE on-prem) · Apigee hybrid · webMethods · Linux/bash · Helm · Ansible</p>
-        </div>
+        <h3>DHL IT Services <span class="role-title">— APIM Technical Consultant</span></h3>
+        <p>Brought in as the Apigee hybrid subject-matter expert to teach the team the product — architecture, installation, management and configuration — and to align it with the organisation's standards, policies and legal requirements. Wrote the platform security and logging concepts and the operating procedures.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2022 — 2023</p>
-        <div class="role-body">
-          <h3>APIM Technical Consultant <span class="role-org-inline">(freelance)</span></h3>
-          <p class="role-org">Global logistics group · Czech Republic</p>
-          <ul>
-            <li>Engaged as the Apigee hybrid APIM subject-matter expert to onboard the team to the product: architecture, installation, management and configuration.</li>
-            <li>Aligned the solution with the organisation's IT landscape, standards, policies and legal requirements.</li>
-            <li>Supported creation of the Platform Security Concept, the Platform Logging and Monitoring Concept, and the operating procedures.</li>
-          </ul>
-          <p class="stack">Google Cloud · Kubernetes (GKE) · Apigee hybrid · Linux/bash · Helm · Ansible · Podman/Docker</p>
-        </div>
+        <h3>Fujitsu Technology Solutions <span class="role-title">— Senior Technical Consultant</span></h3>
+        <p>Ran platform and application security, availability, scaling and failover across five on-prem GKE clusters, around 30 nodes, automated cluster deployment with GitOps, and developed the API proxies.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2020 — 2022</p>
-        <div class="role-body">
-          <h3>Senior Technical Consultant</h3>
-          <p class="role-org">Global IT services provider · Poland</p>
-          <ul>
-            <li>Ran platform (on-prem GKE) and application (Apigee hybrid runtime) security, availability, scaling and failover across five clusters, roughly 30 nodes.</li>
-            <li>Managed infrastructure configuration — firewall, reverse proxy, VLANs, load balancers — and configured logging and monitoring for platform, application and API proxies.</li>
-            <li>Prepared an automated Kubernetes cluster deployment solution using GitOps, and developed API proxies.</li>
-          </ul>
-          <p class="stack">Kubernetes (GKE on-prem) · Apigee hybrid · Linux · Podman/Docker · networking</p>
-        </div>
+        <h3>Hemmersbach <span class="role-title">— Business Process Engineer</span></h3>
+        <p>Led IT implementations, turning business requirements into technical solutions and owning the interfaces between ITSM systems and customer systems.</p>
       </li>
 
       <li class="role">
-        <p class="role-when">2018 — 2020</p>
-        <div class="role-body">
-          <h3>Business Process Engineer</h3>
-          <p class="role-org">Global IT field-services provider · Poland</p>
-          <ul>
-            <li>Led IT implementations, translating business requirements into technical solutions.</li>
-            <li>Managed change requests and automated service-delivery processes, owning data mapping and interface creation between ITSM systems and customer systems.</li>
-          </ul>
-          <p class="stack">REST API · Postman · MS SQL · business analysis</p>
-        </div>
+        <h3>ING <span class="role-title">— Process Management Specialist</span></h3>
+        <p>Owned configuration, incident, change, problem and request-fulfilment processes, supported internal SOx audits, and worked as a DevOps engineer on big data and cybersecurity projects.</p>
       </li>
+    </ul>
+  </div>
+</section>
 
-      <li class="role">
-        <p class="role-when">2016 — 2018</p>
-        <div class="role-body">
-          <h3>Process Management Specialist</h3>
-          <p class="role-org">Retail bank · Poland</p>
-          <ul>
-            <li>Owned the configuration, incident, change, problem and request-fulfilment process management team.</li>
-            <li>Supported internal SOx audits and contributed to big data and cybersecurity projects as a DevOps engineer.</li>
-          </ul>
-          <p class="stack">CMDB · Jira · ServiceNow · ITIL · DevOps</p>
-        </div>
-      </li>
-    </ol>
+<section id="training">
+  <div class="wrap">
+    <h2>Training and enablement</h2>
+    <p class="section-note">A platform gets abandoned when the team that inherits it was never taught to run it. This is the part of the work I care most about, and every engagement above ended with it.</p>
+
+    <ul class="rows reveal">
+      <li><span class="key">Team onboarding</span><span class="val">Architecture walkthroughs and hands-on sessions for the operations team taking over the platform.</span></li>
+      <li><span class="key">Developer workshops</span><span class="val">What the gateway does, how to self-serve on it and where the guardrails are, run for DEV and DevOps teams.</span></li>
+      <li><span class="key">Runbooks and SOPs</span><span class="val">Documentation written for someone tired and under pressure, so it still works during a 3 a.m. incident.</span></li>
+      <li><span class="key">Migration coaching</span><span class="val">Taking a team through re-onboarding APIs onto a new gateway rather than porting configuration across.</span></li>
+      <li><span class="key">Technical advocacy</span><span class="val">Making the case for a platform to the engineers who have to live with it, and answering them honestly when it falls short.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -636,7 +526,7 @@ footer {
   <div class="wrap">
     <h2>Stack</h2>
     <p class="section-note">What I use, not a list of everything I have touched.</p>
-    <ul class="stack-list reveal">
+    <ul class="rows reveal">
       <li><span class="key">Kubernetes</span><span class="val">SUSE Rancher, Canonical Juju, GKE (on-prem and Google Cloud), OpenShift, RKE, AKS</span></li>
       <li><span class="key">API management</span><span class="val">Gravitee, Apigee (Edge, Hybrid, X), webMethods, Axway Amplify Integration</span></li>
       <li><span class="key">Delivery</span><span class="val">Ansible, Helm, GitLab CI, GitOps with ArgoCD, Docker, Podman</span></li>
@@ -648,21 +538,10 @@ footer {
   </div>
 </section>
 
-<section id="approach">
-  <div class="wrap">
-    <h2>Approach</h2>
-    <div class="prose reveal">
-      <p>I work the full span of a gateway programme: analysing the existing landscape, sizing and designing the infrastructure, deploying and automating it, running it day to day, and handing it over to your team.</p>
-      <p>Migrations are where I spend most of my time. Moving APIs between gateways is rarely a straight port — each API needs re-onboarding and its configuration reshaped to the target platform's model. Doing that carefully is the difference between a migration that finishes and one that lingers.</p>
-      <p>I write documentation for people who are tired and under pressure, and I train the operations team until they can run the platform without me. Where a project needs a deeper specialist — a security deep dive, say — I bring in a partner for that scope and stay accountable for the result.</p>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="section-note">Tell me what you are working with — the platform, the constraint, the deadline — and I will come back with a straight answer on whether I am the right fit.</p>
+    <p class="section-note">Tell me what you are working with — the platform, the constraint, the deadline. If a scope needs a deeper specialist, I bring in a partner for it and stay accountable for the result.</p>
     <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="99d56d71-fe84-46ff-9867-a1a15452d48f">
       <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
@@ -672,7 +551,7 @@ footer {
       </div>
       <div class="form-group">
         <label for="formEmail">Email</label>
-        <input type="email" id="formEmail" name="email" placeholder="you@company.com" required>
+        <input type="email" id="formEmail" name="email" placeholder="[EMAIL]" required>
       </div>
       <div class="form-group">
         <label for="formMessage">Message</label>

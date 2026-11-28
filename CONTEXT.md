@@ -22,7 +22,10 @@ Reserved for a scope a Partner is genuinely delivering alongside qwertech; never
 _Avoid_: "our team", "our engineers", "the team", "we" for solo work
 
 **Experience entry**:
-One past engagement: period, role title, industry (client name withheld under NDA), what the owner owned, and its stack. Written from his real CV — never invented or inflated.
+One past engagement on the card: employer name, role title, and one or two lines on what the owner owned. No dates, no stack line — those live in the Stack section. The primary-school teaching job is not on the card.
+
+**Training and enablement**:
+The standing specialism the card is sold on: onboarding operations teams, running workshops for DEV and DevOps, writing runbooks and SOPs, and coaching teams through gateway migrations. Every experience entry is expected to feed this section.
 
 **Reader**:
 The client's working technical lead or engineer, the person who will operate the platform after delivery. Site copy is written to this person.
